@@ -125,20 +125,3 @@ A passenger can list their orders with `GET /api/station/orders/`. To populate a
   <img src="docs/images/data-model.svg" alt="Entity relationship diagram for stations, routes, trains, journeys, crews, orders and tickets" width="100%">
 </p>
 
-The editable diagram is available in [draw.io format](docs/data-model.drawio). The diagram summarizes the Django models and their relationships, including the many-to-many crew assignment.
-
-## API screenshots
-
-See the [screenshot guide](docs/screenshots.md) for the pages to capture and how to add them to this README.
-
-## Tests
-
-```bash
-python manage.py test
-```
-
-With Docker Compose
-
-```bash
-docker compose exec web python manage.py test
-```
