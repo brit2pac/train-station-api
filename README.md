@@ -129,7 +129,19 @@ The editable diagram is available in [draw.io format](docs/data-model.drawio). T
 
 ## API screenshots
 
-See the [screenshot guide](docs/screenshots.md) for the pages to capture and how to add them to this README.
+### Swagger overview
+
+![Train Station API Swagger overview](docs/images/swagger-overview.png)
+
+### Journey search parameters
+
+![Journey search parameters in Swagger](docs/images/swagger-journeys.png)
+
+### Order request example
+
+![Example ticket order request in Swagger](docs/images/swagger-order.png)
+
+The order image shows an example request body. It was not submitted. See the [screenshot guide](docs/screenshots.md) for adding authenticated response screenshots.
 
 ## Tests
 
