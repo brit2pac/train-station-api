@@ -1,0 +1,81 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Data model" id="data-model">
+    <mxGraphModel page="1" pageWidth="1140" pageHeight="850">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Station" value="&lt;b&gt;Station&lt;/b&gt;&lt;hr&gt;id: bigint&lt;br&gt;name: varchar (unique)&lt;br&gt;latitude: float&lt;br&gt;longitude: float" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fillColor=#ffffff;strokeColor=#164e63;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="75" width="280" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="Route" value="&lt;b&gt;Route&lt;/b&gt;&lt;hr&gt;id: bigint&lt;br&gt;source_id: FK&lt;br&gt;destination_id: FK&lt;br&gt;distance: integer" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fillColor=#ffffff;strokeColor=#164e63;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="430" y="75" width="280" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainType" value="&lt;b&gt;TrainType&lt;/b&gt;&lt;hr&gt;id: bigint&lt;br&gt;name: varchar (unique)" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fillColor=#ffffff;strokeColor=#164e63;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="820" y="75" width="280" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="Train" value="&lt;b&gt;Train&lt;/b&gt;&lt;hr&gt;id: bigint&lt;br&gt;name: varchar&lt;br&gt;cargo_num: integer&lt;br&gt;places_in_cargo: integer&lt;br&gt;train_type_id: FK" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fillColor=#ffffff;strokeColor=#164e63;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="820" y="320" width="280" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="Journey" value="&lt;b&gt;Journey&lt;/b&gt;&lt;hr&gt;id: bigint&lt;br&gt;route_id: FK&lt;br&gt;train_id: FK&lt;br&gt;departure_time: datetime&lt;br&gt;arrival_time: datetime" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fillColor=#ffffff;strokeColor=#164e63;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="430" y="330" width="280" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="Crew" value="&lt;b&gt;Crew&lt;/b&gt;&lt;hr&gt;id: bigint&lt;br&gt;first_name: varchar&lt;br&gt;last_name: varchar" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fillColor=#ffffff;strokeColor=#164e63;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="330" width="280" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="Order" value="&lt;b&gt;Order&lt;/b&gt;&lt;hr&gt;id: bigint&lt;br&gt;created_at: datetime&lt;br&gt;user_id: FK" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fillColor=#ffffff;strokeColor=#164e63;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="280" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="Ticket" value="&lt;b&gt;Ticket&lt;/b&gt;&lt;hr&gt;id: bigint&lt;br&gt;cargo: integer&lt;br&gt;seat: integer&lt;br&gt;journey_id: FK&lt;br&gt;order_id: FK" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fillColor=#ffffff;strokeColor=#164e63;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="430" y="600" width="280" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="User" value="&lt;b&gt;User&lt;/b&gt;&lt;hr&gt;id: bigint&lt;br&gt;username: varchar&lt;br&gt;Django auth user" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fillColor=#ffffff;strokeColor=#164e63;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="820" y="600" width="280" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" value="1 : N · source / destination" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#64748b;" edge="1" parent="1" source="Station" target="Route">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#64748b;" edge="1" parent="1" source="Route" target="Journey">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#64748b;" edge="1" parent="1" source="TrainType" target="Train">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#64748b;" edge="1" parent="1" source="Train" target="Journey">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="N : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#64748b;" edge="1" parent="1" source="Crew" target="Journey">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#64748b;" edge="1" parent="1" source="Journey" target="Ticket">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#64748b;" edge="1" parent="1" source="Order" target="Ticket">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#64748b;" edge="1" parent="1" source="User" target="Order">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="775" y="690" />
+              <mxPoint x="775" y="805" />
+              <mxPoint x="180" y="805" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

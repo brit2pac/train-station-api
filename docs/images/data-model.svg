@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="850" viewBox="0 0 1140 850">
+<rect width="1140" height="850" rx="18" fill="#f1f5f9"/>
+<g font-family="Arial, sans-serif"><text x="40" y="42" font-size="24" font-weight="700" fill="#0f172a">Train Station · Data model</text>
+<polyline points="320,125 430,125" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="375" y="115" text-anchor="middle" font-size="11" fill="#334155" stroke="#f1f5f9" stroke-width="4" paint-order="stroke">1 : N · source / destination</text>
+<polyline points="570,183 570,330" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="600" y="256" text-anchor="middle" font-size="11" fill="#334155" stroke="#f1f5f9" stroke-width="4" paint-order="stroke">1 : N</text>
+<polyline points="960,139 960,320" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="990" y="230" text-anchor="middle" font-size="11" fill="#334155" stroke="#f1f5f9" stroke-width="4" paint-order="stroke">1 : N</text>
+<polyline points="820,395 710,395" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="765" y="384" text-anchor="middle" font-size="11" fill="#334155" stroke="#f1f5f9" stroke-width="4" paint-order="stroke">1 : N</text>
+<polyline points="320,395 430,395" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="375" y="384" text-anchor="middle" font-size="11" fill="#334155" stroke="#f1f5f9" stroke-width="4" paint-order="stroke">N : N</text>
+<polyline points="570,502 570,600" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="600" y="555" text-anchor="middle" font-size="11" fill="#334155" stroke="#f1f5f9" stroke-width="4" paint-order="stroke">1 : N</text>
+<polyline points="320,660 430,660" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="375" y="649" text-anchor="middle" font-size="11" fill="#334155" stroke="#f1f5f9" stroke-width="4" paint-order="stroke">1 : N</text>
+<polyline points="820,690 775,690 775,805 180,805 180,684" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="795" text-anchor="middle" font-size="11" fill="#334155" stroke="#f1f5f9" stroke-width="4" paint-order="stroke">1 : N</text>
+<rect x="40" y="75" width="280" height="148" rx="9" fill="white" stroke="#cbd5e1"/>
+<path d="M49 75 H311 Q320 75 320 84 V115 H40 V84 Q40 75 49 75" fill="#164e63"/>
+<text x="56" y="102" font-size="17" font-weight="700" fill="white">Station</text>
+<text x="56" y="136" font-size="14" fill="#334155">id: bigint</text>
+<text x="56" y="160" font-size="14" fill="#334155">name: varchar (unique)</text>
+<text x="56" y="184" font-size="14" fill="#334155">latitude: float</text>
+<text x="56" y="208" font-size="14" fill="#334155">longitude: float</text>
+<rect x="430" y="75" width="280" height="148" rx="9" fill="white" stroke="#cbd5e1"/>
+<path d="M439 75 H701 Q710 75 710 84 V115 H430 V84 Q430 75 439 75" fill="#164e63"/>
+<text x="446" y="102" font-size="17" font-weight="700" fill="white">Route</text>
+<text x="446" y="136" font-size="14" fill="#334155">id: bigint</text>
+<text x="446" y="160" font-size="14" fill="#334155">source_id: FK</text>
+<text x="446" y="184" font-size="14" fill="#334155">destination_id: FK</text>
+<text x="446" y="208" font-size="14" fill="#334155">distance: integer</text>
+<rect x="820" y="75" width="280" height="100" rx="9" fill="white" stroke="#cbd5e1"/>
+<path d="M829 75 H1091 Q1100 75 1100 84 V115 H820 V84 Q820 75 829 75" fill="#164e63"/>
+<text x="836" y="102" font-size="17" font-weight="700" fill="white">TrainType</text>
+<text x="836" y="136" font-size="14" fill="#334155">id: bigint</text>
+<text x="836" y="160" font-size="14" fill="#334155">name: varchar (unique)</text>
+<rect x="820" y="320" width="280" height="172" rx="9" fill="white" stroke="#cbd5e1"/>
+<path d="M829 320 H1091 Q1100 320 1100 329 V360 H820 V329 Q820 320 829 320" fill="#164e63"/>
+<text x="836" y="347" font-size="17" font-weight="700" fill="white">Train</text>
+<text x="836" y="381" font-size="14" fill="#334155">id: bigint</text>
+<text x="836" y="405" font-size="14" fill="#334155">name: varchar</text>
+<text x="836" y="429" font-size="14" fill="#334155">cargo_num: integer</text>
+<text x="836" y="453" font-size="14" fill="#334155">places_in_cargo: integer</text>
+<text x="836" y="477" font-size="14" fill="#334155">train_type_id: FK</text>
+<rect x="430" y="330" width="280" height="172" rx="9" fill="white" stroke="#cbd5e1"/>
+<path d="M439 330 H701 Q710 330 710 339 V370 H430 V339 Q430 330 439 330" fill="#164e63"/>
+<text x="446" y="357" font-size="17" font-weight="700" fill="white">Journey</text>
+<text x="446" y="391" font-size="14" fill="#334155">id: bigint</text>
+<text x="446" y="415" font-size="14" fill="#334155">route_id: FK</text>
+<text x="446" y="439" font-size="14" fill="#334155">train_id: FK</text>
+<text x="446" y="463" font-size="14" fill="#334155">departure_time: datetime</text>
+<text x="446" y="487" font-size="14" fill="#334155">arrival_time: datetime</text>
+<rect x="40" y="330" width="280" height="124" rx="9" fill="white" stroke="#cbd5e1"/>
+<path d="M49 330 H311 Q320 330 320 339 V370 H40 V339 Q40 330 49 330" fill="#164e63"/>
+<text x="56" y="357" font-size="17" font-weight="700" fill="white">Crew</text>
+<text x="56" y="391" font-size="14" fill="#334155">id: bigint</text>
+<text x="56" y="415" font-size="14" fill="#334155">first_name: varchar</text>
+<text x="56" y="439" font-size="14" fill="#334155">last_name: varchar</text>
+<rect x="40" y="600" width="280" height="124" rx="9" fill="white" stroke="#cbd5e1"/>
+<path d="M49 600 H311 Q320 600 320 609 V640 H40 V609 Q40 600 49 600" fill="#164e63"/>
+<text x="56" y="627" font-size="17" font-weight="700" fill="white">Order</text>
+<text x="56" y="661" font-size="14" fill="#334155">id: bigint</text>
+<text x="56" y="685" font-size="14" fill="#334155">created_at: datetime</text>
+<text x="56" y="709" font-size="14" fill="#334155">user_id: FK</text>
+<rect x="430" y="600" width="280" height="172" rx="9" fill="white" stroke="#cbd5e1"/>
+<path d="M439 600 H701 Q710 600 710 609 V640 H430 V609 Q430 600 439 600" fill="#164e63"/>
+<text x="446" y="627" font-size="17" font-weight="700" fill="white">Ticket</text>
+<text x="446" y="661" font-size="14" fill="#334155">id: bigint</text>
+<text x="446" y="685" font-size="14" fill="#334155">cargo: integer</text>
+<text x="446" y="709" font-size="14" fill="#334155">seat: integer</text>
+<text x="446" y="733" font-size="14" fill="#334155">journey_id: FK</text>
+<text x="446" y="757" font-size="14" fill="#334155">order_id: FK</text>
+<rect x="820" y="600" width="280" height="124" rx="9" fill="white" stroke="#cbd5e1"/>
+<path d="M829 600 H1091 Q1100 600 1100 609 V640 H820 V609 Q820 600 829 600" fill="#164e63"/>
+<text x="836" y="627" font-size="17" font-weight="700" fill="white">User</text>
+<text x="836" y="661" font-size="14" fill="#334155">id: bigint</text>
+<text x="836" y="685" font-size="14" fill="#334155">username: varchar</text>
+<text x="836" y="709" font-size="14" fill="#334155">Django auth user</text>
+</g></svg>
