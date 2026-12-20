@@ -125,4 +125,21 @@ A passenger can list their orders with `GET /api/station/orders/`. To populate a
   <img src="docs/images/data-model.svg" alt="Entity relationship diagram for stations, routes, trains, journeys, crews, orders and tickets" width="100%">
 </p>
 
+The editable diagram is available in [draw.io format](docs/data-model.drawio). The diagram summarizes the Django models and their relationships, including the many-to-many crew assignment.
+
+## API screenshots
+
+### Swagger overview
+
+![Train Station API Swagger overview](docs/images/swagger-overview.png)
+
+### Journey search parameters
+
+![Journey search parameters in Swagger](docs/images/swagger-journeys.png)
+
+### Order request example
+
+![Example ticket order request in Swagger](docs/images/swagger-order.png)
+
+
 
