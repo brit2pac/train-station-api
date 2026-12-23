@@ -141,16 +141,4 @@ The editable diagram is available in [draw.io format](docs/data-model.drawio). T
 
 ![Example ticket order request in Swagger](docs/images/swagger-order.png)
 
-The order image shows an example request body. It was not submitted. See the [screenshot guide](docs/screenshots.md) for adding authenticated response screenshots.
 
-## Tests
-
-```bash
-python manage.py test
-```
-
-With Docker Compose
-
-```bash
-docker compose exec web python manage.py test
-```
