@@ -11,8 +11,12 @@ ORDER_URL = reverse("station:order-list")
 
 
 def sample_journey(**params):
-    kyiv = Station.objects.get_or_create(name="Kyiv", defaults={"latitude": 50.4, "longitude": 30.5})[0]
-    lviv = Station.objects.get_or_create(name="Lviv", defaults={"latitude": 49.8, "longitude": 24.0})[0]
+    kyiv = Station.objects.get_or_create(
+        name="Kyiv", defaults={"latitude": 50.4, "longitude": 30.5}
+    )[0]
+    lviv = Station.objects.get_or_create(
+        name="Lviv", defaults={"latitude": 49.8, "longitude": 24.0}
+    )[0]
     route = Route.objects.create(source=kyiv, destination=lviv, distance=540)
     train_type = TrainType.objects.get_or_create(name="Intercity")[0]
     train = Train.objects.create(

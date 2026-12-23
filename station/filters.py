@@ -4,7 +4,9 @@ from station.models import Journey
 
 
 class JourneyFilter(filters.FilterSet):
-    source = filters.CharFilter(field_name="route__source__name", lookup_expr="icontains")
+    source = filters.CharFilter(
+        field_name="route__source__name", lookup_expr="icontains"
+    )
     destination = filters.CharFilter(
         field_name="route__destination__name", lookup_expr="icontains"
     )

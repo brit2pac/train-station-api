@@ -16,8 +16,12 @@ class Station(models.Model):
 
 
 class Route(models.Model):
-    source = models.ForeignKey(Station, on_delete=models.CASCADE, related_name="routes_from")
-    destination = models.ForeignKey(Station, on_delete=models.CASCADE, related_name="routes_to")
+    source = models.ForeignKey(
+        Station, on_delete=models.CASCADE, related_name="routes_from"
+    )
+    destination = models.ForeignKey(
+        Station, on_delete=models.CASCADE, related_name="routes_to"
+    )
     distance = models.PositiveIntegerField()
 
     class Meta:
@@ -41,7 +45,9 @@ class Train(models.Model):
     name = models.CharField(max_length=255)
     cargo_num = models.PositiveIntegerField()
     places_in_cargo = models.PositiveIntegerField()
-    train_type = models.ForeignKey(TrainType, on_delete=models.CASCADE, related_name="trains")
+    train_type = models.ForeignKey(
+        TrainType, on_delete=models.CASCADE, related_name="trains"
+    )
 
     class Meta:
         ordering = ["id"]
@@ -70,8 +76,12 @@ class Crew(models.Model):
 
 
 class Journey(models.Model):
-    route = models.ForeignKey(Route, on_delete=models.PROTECT, related_name="journeys")
-    train = models.ForeignKey(Train, on_delete=models.PROTECT, related_name="journeys")
+    route = models.ForeignKey(
+        Route, on_delete=models.PROTECT, related_name="journeys"
+    )
+    train = models.ForeignKey(
+        Train, on_delete=models.PROTECT, related_name="journeys"
+    )
     crew = models.ManyToManyField(Crew, related_name="journeys", blank=True)
     departure_time = models.DateTimeField()
     arrival_time = models.DateTimeField()
@@ -80,7 +90,11 @@ class Journey(models.Model):
         ordering = ["id"]
 
     def clean(self):
-        if self.arrival_time and self.departure_time and self.arrival_time <= self.departure_time:
+        if (
+            self.arrival_time
+            and self.departure_time
+            and self.arrival_time <= self.departure_time
+        ):
             raise ValidationError("Arrival must be after departure.")
 
     def __str__(self):
@@ -89,7 +103,11 @@ class Journey(models.Model):
 
 class Order(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="orders")
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="orders",
+    )
 
     class Meta:
         ordering = ["-created_at", "-id"]
@@ -98,8 +116,12 @@ class Order(models.Model):
 class Ticket(models.Model):
     cargo = models.PositiveIntegerField()
     seat = models.PositiveIntegerField()
-    journey = models.ForeignKey(Journey, on_delete=models.PROTECT, related_name="tickets")
-    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="tickets")
+    journey = models.ForeignKey(
+        Journey, on_delete=models.PROTECT, related_name="tickets"
+    )
+    order = models.ForeignKey(
+        Order, on_delete=models.CASCADE, related_name="tickets"
+    )
 
     class Meta:
         unique_together = ("journey", "cargo", "seat")
@@ -110,7 +132,10 @@ class Ticket(models.Model):
             return
         train = self.journey.train
         if not 1 <= self.cargo <= train.cargo_num:
-            raise ValidationError({"cargo": f"Cargo must be in 1..{train.cargo_num}"})
+            raise ValidationError(
+                {"cargo": f"Cargo must be in 1..{train.cargo_num}"}
+            )
         if not 1 <= self.seat <= train.places_in_cargo:
-            raise ValidationError({"seat": f"Seat must be in 1..{train.places_in_cargo}"})
-
+            raise ValidationError(
+                {"seat": f"Seat must be in 1..{train.places_in_cargo}"}
+            )

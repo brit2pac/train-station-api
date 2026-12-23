@@ -7,7 +7,15 @@ from rest_framework.response import Response
 
 from station import serializers
 from station.filters import JourneyFilter
-from station.models import Station, Route, TrainType, Train, Crew, Journey, Order
+from station.models import (
+    Station,
+    Route,
+    TrainType,
+    Train,
+    Crew,
+    Journey,
+    Order,
+)
 from station.permissions import IsAdminOrReadOnly
 
 
@@ -17,7 +25,12 @@ class ProtectedDestroyMixin:
             return super().destroy(request, *args, **kwargs)
         except ProtectedError:
             return Response(
-                {"detail": "This resource is linked to journeys or sold tickets and cannot be deleted."},
+                {
+                    "detail": (
+                        "This resource is linked to journeys or sold tickets "
+                        "and cannot be deleted."
+                    )
+                },
                 status=status.HTTP_409_CONFLICT,
             )
 
@@ -33,7 +46,11 @@ class RouteViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):
     permission_classes = (IsAdminOrReadOnly,)
 
     def get_serializer_class(self):
-        return serializers.RouteListSerializer if self.action in ("list", "retrieve") else serializers.RouteSerializer
+        return (
+            serializers.RouteListSerializer
+            if self.action in ("list", "retrieve")
+            else serializers.RouteSerializer
+        )
 
 
 class TrainTypeViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):
@@ -47,7 +64,11 @@ class TrainViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):
     permission_classes = (IsAdminOrReadOnly,)
 
     def get_serializer_class(self):
-        return serializers.TrainListSerializer if self.action in ("list", "retrieve") else serializers.TrainSerializer
+        return (
+            serializers.TrainListSerializer
+            if self.action in ("list", "retrieve")
+            else serializers.TrainSerializer
+        )
 
 
 class CrewViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):
@@ -62,12 +83,15 @@ class JourneyViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):
     filterset_class = JourneyFilter
 
     def get_queryset(self):
-        queryset = Journey.objects.select_related("route__source", "route__destination", "train")
+        queryset = Journey.objects.select_related(
+            "route__source", "route__destination", "train"
+        )
         if self.action == "list":
             queryset = queryset.annotate(
-                tickets_available=F("train__cargo_num") * F("train__places_in_cargo")
+                tickets_available=F("train__cargo_num")
+                * F("train__places_in_cargo")
                 - Count("tickets")
-            )
+            ).order_by("id")
         if self.action == "retrieve":
             queryset = queryset.prefetch_related("tickets", "crew")
         return queryset
@@ -81,14 +105,18 @@ class JourneyViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):
 
 
 class OrderViewSet(
-    mixins.CreateModelMixin, mixins.ListModelMixin, mixins.RetrieveModelMixin,
+    mixins.CreateModelMixin,
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
     viewsets.GenericViewSet,
 ):
     serializer_class = serializers.OrderSerializer
     permission_classes = (IsAuthenticated,)
 
     def get_queryset(self):
-        return Order.objects.filter(user=self.request.user).prefetch_related("tickets")
+        return Order.objects.filter(user=self.request.user).prefetch_related(
+            "tickets"
+        )
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)

@@ -13,7 +13,9 @@ class UnauthenticatedTests(APITestCase):
 
 class StationPermissionTests(APITestCase):
     def setUp(self):
-        self.user = get_user_model().objects.create_user("user", "u@test.com", "pass12345")
+        self.user = get_user_model().objects.create_user(
+            "user", "u@test.com", "pass12345"
+        )
         self.admin = get_user_model().objects.create_user(
             "admin", "a@test.com", "pass12345", is_staff=True
         )
@@ -33,4 +35,3 @@ class StationPermissionTests(APITestCase):
         self.client.force_authenticate(self.admin)
         res = self.client.post(STATION_URL, self.payload)
         self.assertEqual(res.status_code, status.HTTP_201_CREATED)
-
